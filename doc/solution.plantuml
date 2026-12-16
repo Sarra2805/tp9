@@ -1,5 +1,23 @@
 @startuml
 
+interface IPartieMultiJoueurs {
+  +demarreNouvellePartie(nomsDesJoueurs: String[]): String
+  +enregistreLancer(nombreDeQuillesAbattues: int): String
+  +scorePour(nomDuJoueur: String): int
+}
+
+class PartieMultiJoueurs {
+  -noms: String[]
+  -joueurCourant: int
+  +demarreNouvellePartie(nomsDesJoueurs: String[]): String
+  +enregistreLancer(nombreDeQuillesAbattues: int): String
+  +scorePour(nomDuJoueur: String): int
+  -prochainTir(): String
+}
+
+IPartieMultiJoueurs <|.. PartieMultiJoueurs
+PartieMultiJoueurs *--> "1..* -parties" PartieMonoJoueur
+
 class PartieMonoJoueur {
   +PartieMonoJoueur()
   +enregistreLancer(nombreDeQuillesAbattues: int): boolean
